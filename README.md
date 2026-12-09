@@ -34,3 +34,8 @@ Firebase Authentication does not natively provide a username/password provider. 
 - **STUN**: `stun:stun.l.google.com:19302` and `stun:stun1.l.google.com:19302` are preconfigured for peer-to-peer NAT traversal on standard Wi-Fi networks.
 - **TURN Server**: Devices behind strict symmetric NATs or carrier cellular firewalls require a TURN server (e.g., `coturn`). Configure your `turn:host:3478`, username, and credential inside **Settings -> WebRTC STUN / TURN Servers**.
 - **Two Real Devices Needed**: End-to-end live screen streaming and remote gesture control require running the app on two physical Android devices (or two separate accounts) with Firebase Email/Password Auth enabled and `database.rules.json` published.
+
+## GitHub Actions Automated APK Build
+- Workflow file: `.github/workflows/build-apk.yml`
+- Automatically runs on pushes/PRs to `main` or `master`, or manually via **Actions -> Build SAIFUL VIP REMOTE APK -> Run workflow**.
+- Uses JDK 17, provisions `debug.keystore` from `debug.keystore.base64` (with `keytool` fallback), runs `:app:testDebugUnitTest`, builds `app/build/outputs/apk/debug/app-debug.apk`, and uploads it as the `SAIFUL-VIP-REMOTE-debug-apk` artifact.
