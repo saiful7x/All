@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#FF09070F</color>
+    <color name="midnight_surface">#FF130F1D</color>
+    <color name="electric_purple">#FF9D5BFF</color>
+    <color name="soft_lilac">#FFCFA8FF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

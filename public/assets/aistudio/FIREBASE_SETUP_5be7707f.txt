@@ -1,0 +1,11 @@
+Firebase project configuration used by this starter:
+Project ID: account-636da
+Auth domain: account-636da.firebaseapp.com
+Realtime Database: https://account-636da-default-rtdb.firebaseio.com
+Storage bucket: account-636da.firebasestorage.app
+Messaging sender ID: 351857987133
+Android package ID: com.saiful.vipremote
+
+The Firebase API key is a project identifier, not an authorization secret.
+Protect access with Firebase Authentication, restrictive Realtime Database
+Rules, and App Check before any public release.

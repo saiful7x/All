@@ -1,0 +1,6 @@
+{
+  "name": "SAIFUL VIP REMOTE",
+  "description": "Consent-based Android remote support and screen-sharing app using Firebase Auth, Realtime Database, WebRTC MediaProjection, and user-approved Accessibility gestures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

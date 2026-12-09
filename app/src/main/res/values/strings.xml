@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">SAIFUL VIP REMOTE</string>
+    <string name="accessibility_service_label">SAIFUL VIP Remote Control</string>
+    <string name="accessibility_service_description">Executes remote touch, swipe, and navigation actions ONLY when you are in an active screen-sharing session and explicitly enable Remote Touch &amp; Nav Control. Disabled by default and stops immediately when you tap STOP CONTROL or STOP SHARING.</string>
+    <string name="notification_channel_name">Active Screen Sharing</string>
+    <string name="notification_channel_desc">Shown whenever your screen is actively shared with a connected peer.</string>
+    <string name="notification_sharing_title">SAIFUL VIP REMOTE — Screen Sharing Active</string>
+    <string name="notification_sharing_body">Your screen is visible to @%1$s. Tap STOP SHARING at any time.</string>
+    <string name="notification_sharing_with_control_body">Screen shared &amp; Remote Control ACTIVE for @%1$s. Tap STOP SHARING to end immediately.</string>
+    <string name="notification_stop_action">STOP SHARING</string>
+    <string name="notification_stop_control_action">STOP CONTROL</string>
+</resources>

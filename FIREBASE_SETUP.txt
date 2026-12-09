@@ -1,0 +1,19 @@
+Firebase project configuration used by SAIFUL VIP REMOTE:
+Project ID: account-636da
+Auth domain: account-636da.firebaseapp.com
+Realtime Database: https://account-636da-default-rtdb.firebaseio.com
+Storage bucket: account-636da.firebasestorage.app
+Messaging sender ID: 351857987133
+Android package ID: com.saiful.vipremote
+
+Required Firebase Console Setup:
+1. Open Firebase Console for project `account-636da`.
+2. Authentication -> Sign-in method -> Enable Email/Password.
+3. Realtime Database -> Ensure database is active at https://account-636da-default-rtdb.firebaseio.com.
+4. Realtime Database -> Rules -> Paste the contents of `database.rules.json` from this project root and click Publish.
+5. (Recommended for production) Enable Firebase App Check and configure Android app SHA-1/SHA-256 fingerprints.
+
+Security Notes:
+- Passwords are NEVER stored in Firebase Realtime Database.
+- FirebaseOptions API key identifies the project; access is enforced by Firebase Auth + `database.rules.json`.
+- Always keep `database.rules.json` restrictive so users can only read/write their own requests, connections, and authorized sessions.

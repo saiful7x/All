@@ -1,0 +1,65 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "usernameIndex": {
+      "$username": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.isString() && newData.val() == auth.uid && (!data.exists() || data.val() == auth.uid)"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['username']) && newData.child('username').isString()"
+      }
+    },
+    "presence": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['username', 'state']) && newData.child('state').isString() && (newData.child('state').val() == 'online' || newData.child('state').val() == 'offline' || newData.child('state').val() == 'in_session')"
+      }
+    },
+    "requests": {
+      "$receiverUid": {
+        ".read": "auth != null && auth.uid == $receiverUid",
+        "$senderUid": {
+          ".read": "auth != null && (auth.uid == $receiverUid || auth.uid == $senderUid)",
+          ".write": "auth != null && ((auth.uid == $senderUid && $senderUid != $receiverUid && (!newData.exists() || (newData.child('fromUid').val() == auth.uid && newData.child('toUid').val() == $receiverUid && newData.child('status').val() == 'pending' && (!data.exists() || data.child('status').val() == 'rejected' || data.child('status').val() == 'cancelled' || data.child('status').val() == 'disconnected')))) || (auth.uid == $receiverUid && data.exists() && newData.exists() && newData.child('fromUid').val() == data.child('fromUid').val() && newData.child('toUid').val() == data.child('toUid').val() && (newData.child('status').val() == 'accepted' || newData.child('status').val() == 'rejected' || newData.child('status').val() == 'disconnected')) || (auth.uid == $senderUid && data.exists() && newData.exists() && newData.child('fromUid').val() == data.child('fromUid').val() && newData.child('toUid').val() == data.child('toUid').val() && (newData.child('status').val() == 'cancelled' || newData.child('status').val() == 'disconnected')))"
+        }
+      }
+    },
+    "outgoingRequests": {
+      "$senderUid": {
+        ".read": "auth != null && auth.uid == $senderUid",
+        "$receiverUid": {
+          ".write": "auth != null && (auth.uid == $senderUid || auth.uid == $receiverUid)"
+        }
+      }
+    },
+    "connections": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$peerUid": {
+          ".write": "auth != null && (auth.uid == $uid || (auth.uid == $peerUid && (!newData.exists() || root.child('requests').child($uid).child($peerUid).child('status').val() == 'accepted' || root.child('requests').child($peerUid).child($uid).child('status').val() == 'accepted')))"
+        }
+      }
+    },
+    "sessionInvites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$sessionId": {
+          ".write": "auth != null && (auth.uid == $uid || root.child('connections').child($uid).child(auth.uid).exists())"
+        }
+      }
+    },
+    "sessions": {
+      "$sessionId": {
+        ".read": "auth != null && (data.child('sharerUid').val() == auth.uid || data.child('viewerUid').val() == auth.uid)",
+        ".write": "auth != null && ((!data.exists() && (newData.child('sharerUid').val() == auth.uid || newData.child('viewerUid').val() == auth.uid) && root.child('connections').child(newData.child('sharerUid').val()).child(newData.child('viewerUid').val()).exists()) || (data.exists() && (data.child('sharerUid').val() == auth.uid || data.child('viewerUid').val() == auth.uid)))"
+      }
+    }
+  }
+}
